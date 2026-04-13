@@ -69,14 +69,14 @@ class RAGChatbot:
         )
         try:
             readline.read_history_file(self.history_file)
-        except:
+        except Exception:
             pass
-    
+
     def _save_history(self):
         """Save command history."""
         try:
             readline.write_history_file(self.history_file)
-        except:
+        except Exception:
             pass
     
     def _load_index(self):

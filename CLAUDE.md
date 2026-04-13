@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-AI-Prepper is a Docker-based offline RAG (Retrieval-Augmented Generation) system designed for complete offline operation. It combines Wikipedia knowledge with local LLMs using Ollama, ChromaDB for vector storage, and includes both a custom Streamlit UI and Flowise for visual RAG workflows.
+AI-Prepper is a Docker-based offline RAG (Retrieval-Augmented Generation) system designed for complete offline operation. It combines Wikipedia knowledge with local LLMs using Ollama, ChromaDB for vector storage, and includes both a custom FastAPI web UI and Flowise for visual RAG workflows.
 
 ## Architecture Overview
 
@@ -61,7 +61,7 @@ make clean-all  # Remove everything including data
 ### Flowise Configuration
 - Flows are stored in `data/flowise/`
 - Access at http://localhost:3000
-- Default credentials: admin/admin
+- Default credentials: admin/changeme (set via `FLOWISE_USERNAME`/`FLOWISE_PASSWORD` in `.env`)
 
 ## Configuration
 
@@ -89,7 +89,7 @@ MAX_ARTICLES=10000
 ### Adding New Features
 
 1. **New Ollama Model**: Update `OLLAMA_MODELS` in `.env`
-2. **New UI Features**: Modify `app/app.py`
+2. **New UI Features**: Modify `web/app.py`
 3. **New Data Sources**: Create processor in `scripts/`
 4. **New Services**: Add to `docker-compose.yml`
 

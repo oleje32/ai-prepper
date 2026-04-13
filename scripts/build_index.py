@@ -7,14 +7,12 @@ import argparse
 import json
 import pickle
 from pathlib import Path
-from typing import List, Tuple, Optional
+from typing import Any, List, Tuple, Optional
 import numpy as np
 
 import faiss
 from tqdm import tqdm
 from rich.console import Console
-import mlx.core as mx
-import mlx.nn as nn
 
 # Add parent dir to path for imports
 sys.path.append(str(Path(__file__).parent.parent))
@@ -40,15 +38,16 @@ class EmbeddingModel:
         self.dimension = self.config.get('models.embeddings.dimension', 1024)
         self.max_length = self.config.get('models.embeddings.max_length', 512)
         
-        # Try to load with MLX first
+        # Try to load with MLX first (Apple Silicon only)
         try:
+            import mlx.core  # noqa: F401 - probe availability before full load
             from mlx_lm import load
             self.model, self.tokenizer = load(model_name)
             self.framework = "mlx"
             console.print(f"[green]Loaded embeddings with MLX[/green]")
-        except Exception as e:
-            # Fallback to sentence-transformers
-            console.print(f"[yellow]MLX load failed, trying sentence-transformers[/yellow]")
+        except Exception:
+            # Fallback to sentence-transformers on non-Apple or if mlx_lm missing
+            console.print(f"[yellow]MLX unavailable, falling back to sentence-transformers[/yellow]")
             self._load_sentence_transformers()
     
     def _load_sentence_transformers(self):

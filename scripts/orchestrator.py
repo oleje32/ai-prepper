@@ -53,7 +53,7 @@ class Orchestrator:
                 if response.status_code == 200:
                     console.print(f"[green]✓ {name} is ready![/green]")
                     return True
-            except:
+            except Exception:
                 pass
             
             time.sleep(2)
@@ -89,12 +89,12 @@ class Orchestrator:
             
             # Check if model exists
             try:
-                response = requests.get(f"{self.ollama_url}/api/show", 
-                                      json={"name": model}, timeout=5)
+                response = requests.post(f"{self.ollama_url}/api/show",
+                                         json={"name": model}, timeout=5)
                 if response.status_code == 200:
                     console.print(f"[green]✓ Model {model} is available[/green]")
                     continue
-            except:
+            except Exception:
                 pass
             
             # Pull model if not exists

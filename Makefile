@@ -2,7 +2,7 @@
 # Docker-based offline RAG system
 
 # Docker settings
-COMPOSE := docker-compose
+COMPOSE := docker compose
 DOCKER := docker
 
 # Offline image cache

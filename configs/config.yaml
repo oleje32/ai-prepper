@@ -51,7 +51,7 @@ system:
   max_memory_gb: 32
   low_memory_mode: false  # Auto-enabled if <20GB available
   num_threads: 8
-  device: "mps"  # Metal Performance Shaders
+  device: "auto"  # auto-detect: mps (Apple Silicon), cuda (NVIDIA), or cpu
   
 # Download settings
 downloads:

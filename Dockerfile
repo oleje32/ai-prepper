@@ -14,12 +14,6 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Install additional dependencies for Docker environment
-RUN pip install --no-cache-dir \
-    chromadb>=0.4.0 \
-    ollama>=0.1.0 \
-    python-dotenv>=1.0.0
-
 # Copy application code
 COPY scripts/ ./scripts/
 COPY web/ ./web/
